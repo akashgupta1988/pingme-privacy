@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PingMe Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px;
+      color: #1e293b;
+      background: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e2e8f0; background: #0f172a; }
+      .card { background: #1e293b; border-color: #334155; }
+    }
+    h1 { color: #dc2626; margin-bottom: 4px; }
+    .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 24px; }
+    .card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 18px 0;
+      background: #f8fafc;
+    }
+    h2 { margin-top: 28px; font-size: 1.15rem; }
+    ul { padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <h1>PingMe Privacy Policy</h1>
+  <div class="meta">Effective Date: December 28, 2026 &middot; Package ID: <code>com.pingme.sms</code></div>
+
+  <div class="card">
+    <strong>Core Commitment:</strong> PingMe processes your SMS messages, OTPs, financial passbook summaries, bills, travel tickets, complaints, and reminders <strong>100% locally on your device</strong>. PingMe does not upload, sell, rent, or transmit your SMS content or contacts to external servers.
+  </div>
+
+  <h2>1. Permissions We Request &amp; Why</h2>
+  <ul>
+    <li><strong>SMS &amp; MMS (READ_SMS, RECEIVE_SMS, SEND_SMS, RECEIVE_MMS, RECEIVE_WAP_PUSH):</strong> Used to function as your Default SMS app, categorize messages on-device (Banking, UPI, Bills, Travel, Parcels, Complaints, OTPs, Fraud Shield), compose replies, and send scheduled SMS at times you choose.</li>
+    <li><strong>Phone State (READ_PHONE_STATE):</strong> Used only to list active SIM cards on dual-SIM devices so you can select which SIM sends an SMS.</li>
+    <li><strong>Contacts (READ_CONTACTS &ndash; Optional):</strong> Used locally to display recipient names and autocomplete phone numbers when composing or viewing messages. Contacts never leave your device.</li>
+    <li><strong>Notifications &amp; Exact Alarms (POST_NOTIFICATIONS, SCHEDULE_EXACT_ALARM &ndash; Optional):</strong> Used for OTP copy notifications, live parcel/travel/bill reminders, and triggering scheduled SMS messages at the exact time you selected.</li>
+    <li><strong>Biometrics (USE_BIOMETRIC / USE_FINGERPRINT &ndash; Optional):</strong> Used locally through Android's system biometric prompt to lock sensitive Passbook ledgers.</li>
+    <li><strong>Autofill Service (BIND_AUTOFILL_SERVICE &ndash; Optional):</strong> Allows Android to offer recent OTP codes locally when you enable PingMe OTP Auto-Paste.</li>
+  </ul>
+
+  <h2>2. Optional Network Access (Brand Logos Only)</h2>
+  <p>PingMe declares the <code>INTERNET</code> permission solely for the optional <strong>Fetch Sender Brand Logos</strong> setting. When enabled, PingMe resolves a known brand domain (for example, a bank or courier domain) to download and cache public favicon/logo icons. <strong>No SMS text, phone numbers, OTPs, amounts, or personal identifiers are ever sent in these requests.</strong> You can disable logo fetching anytime in Settings.</p>
+
+  <h2>3. Data Storage, Backups &amp; Deletion</h2>
+  <ul>
+    <li>All preferences, rules, reminders, and parsed indices are stored locally in app-private storage (Android cloud backup is disabled via <code>allowBackup="false"</code>).</li>
+    <li>You can export or restore local JSON/CSV backups directly to files you choose on your device.</li>
+    <li>You can delete messages, clear rules, or uninstall PingMe at any time to remove all local app state.</li>
+  </ul>
+
+  <h2>4. Children's Privacy</h2>
+  <p>PingMe is a general utility SMS and personal organizer app and is not directed to children under 13.</p>
+
+  <h2>5. Contact</h2>
+  <p>If you have questions about this Privacy Policy or data handling, contact: <a href="mailto:myredrhino88@gmail.com"><strong>myredrhino88@gmail.com</strong></a>.</p>
+</body>
+</html>
