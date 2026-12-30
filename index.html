@@ -518,7 +518,7 @@
       </nav>
       <div class="nav-actions">
         <button class="btn btn-icon" id="themeToggle" type="button" aria-label="Toggle Light/Dark Theme">🌙 Theme</button>
-        <a href="#get-app" class="btn btn-primary">Download / Play Store</a>
+        <a href="https://github.com/akashgupta1988/pingme-privacy/releases/download/v1.0.1/PingMe.apk" class="btn btn-primary" download="PingMe-v1.0.1.apk">⬇ Download APK (v1.0.1)</a>
       </div>
     </div>
   </header>
@@ -539,7 +539,7 @@
           PingMe replaces cluttered messaging with a smart Default SMS &amp; MMS command center — separating spam &amp; promos, tracking parcels, flights, utility bills &amp; service engineers, locking your bank passbook behind biometrics, and running AI completely offline.
         </p>
         <div class="hero-cta">
-          <a href="#get-app" class="btn btn-primary">🚀 Get PingMe for Android</a>
+          <a href="https://github.com/akashgupta1988/pingme-privacy/releases/download/v1.0.1/PingMe.apk" class="btn btn-primary" download="PingMe-v1.0.1.apk">⬇ Download PingMe APK (v1.0.1 • 4.0 MB)</a>
           <button class="btn" id="autoDemoBtn" type="button">▶ Auto-Cycle Phone Demo</button>
         </div>
         <div class="trust-pills">
@@ -631,9 +631,13 @@
         <h2>Ready to Declutter Your SMS?</h2>
         <p>Android 8.0+ (API 26–35) • Works as your full Default SMS &amp; MMS App or side-by-side reader.</p>
         <div class="hero-cta" style="justify-content:center;margin-top:22px;">
-          <a href="mailto:myredrhino88@gmail.com?subject=PingMe%20Early%20Access" class="btn btn-primary">📩 Request Play Store / APK Access</a>
-          <a href="https://akashgupta1988.github.io/pingme-privacy/privacy-policy.html" target="_blank" rel="noopener" class="btn">📜 Read Privacy Policy</a>
+          <a href="https://github.com/akashgupta1988/pingme-privacy/releases/download/v1.0.1/PingMe.apk" class="btn btn-primary" download="PingMe-v1.0.1.apk">⬇ Download PingMe APK (v1.0.1 • 4.0 MB)</a>
+          <span class="btn" style="cursor:default;opacity:0.85;">▶ Google Play Store — Coming Soon</span>
+          <a href="https://akashgupta1988.github.io/pingme-privacy/privacy-policy.html" target="_blank" rel="noopener" class="btn">📜 Privacy Policy</a>
         </div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-top:6px;">
+          Signed Release APK • Tap the downloaded file and allow your browser when prompted for unknown-app install. Once Google Play review completes, the Play Store link will be added right here.
+        </p>
       </div>
     </section>
   </main>
@@ -723,11 +727,11 @@
               <span class="sim-title">Airtel (AIRWRK-S) Fiber Visit</span>
               <span class="sim-badge b-sky">Service Visit</span>
             </div>
-            <div class="sim-sub">Engineer: Rahul Sharma • Visit PIN <span class="mono">4821</span></div>
-            <div class="sim-row" style="margin-top:6px;">
-              <span class="sim-badge b-emerald">📞 Call 9876543210</span>
-              <span class="sim-badge b-purple">EV Garage: PUC Exempt</span>
-            </div>
+                <div class="sim-sub">Engineer: Rahul Sharma • Contact: <span class="mono">9876543210</span></div>
+                <div class="sim-row" style="margin-top:6px;">
+                  <span class="sim-badge b-emerald">📞 Call 9876543210</span>
+                  <span class="sim-badge b-amber mono">PIN 4821</span>
+                </div>
           </div>`
       },
       finance: {
@@ -889,14 +893,14 @@
     // Features Data (Major + Small)
     const features = [
       { cat: 'inbox', icon: '📥', bg: 'rgba(56,189,248,0.15)', title: 'Noise-Free Primary Inbox', text: 'Automatically filters Promotions and expired (>15m) OTPs out of All & Today, with 30-day Auto-Clean and 1-day OTP purge.', tag: 'Major Feature' },
-      { cat: 'inbox', icon: '🗂️', bg: 'rgba(168,85,247,0.15)', title: 'Timeline-Driven Stacking', text: 'Collapses repeat bills, Goibibo→SpiceJet legs, AutoPay pre-debits, and complaint updates into one expandable timeline card.', tag: 'Major Feature' },
+      { cat: 'inbox', icon: '🗂️', bg: 'rgba(168,85,247,0.15)', title: 'Timeline-Driven Stacking', text: 'Collapses repeat bills, Aggregator + Airline confirmations (MakeMyTrip / Goibibo / Ixigo + IndiGo / Air India), AutoPay pre-debits, and ticket updates.', tag: 'Major Feature' },
       { cat: 'inbox', icon: '⏱️', bg: 'rgba(16,185,129,0.15)', title: 'Scheduled SMS & Dual-SIM Memory', text: 'Schedule SMS that survive device reboots & Doze mode, and remember your preferred SIM slot automatically per contact.', tag: 'Daily Power Feature' },
       { cat: 'inbox', icon: '🧹', bg: 'rgba(225,29,72,0.16)', title: '1-Tap Delete All, Swipes, Pin & MMS', text: 'Clear Spam, Promotions, or OTPs in one tap; swipe right for Read/Unread, swipe left Delete with Undo; full WAP MMS & group threads.', tag: 'Small Features' },
 
       { cat: 'trackers', icon: '📦', bg: 'rgba(245,158,11,0.15)', title: 'Parcels: Upcoming / Delivered / Undelivered', text: 'Auto-expires delivery PINs after 36h, auto-closes orders when rated, flags >48h unconfirmed items, plus 1-tap Mark Delivered.', tag: 'Major Feature' },
       { cat: 'trackers', icon: '✈️', bg: 'rgba(56,189,248,0.15)', title: 'Travel & Movie QR Vault', text: 'IRCTC trains (PNR links, coach/seat), Flight aggregator+airline timelines, Refund tab, and full-screen Movie QR passes.', tag: 'Major Feature' },
-      { cat: 'trackers', icon: '🔧', bg: 'rgba(16,185,129,0.15)', title: 'Complaints & Engineer Visits (AIRWRK-S)', text: 'Groups JVVNL/PHED/Bank complaints and separates telecom/broadband installation visits with 1-tap Call Engineer & Visit PIN.', tag: 'Smart Separation' },
-      { cat: 'trackers', icon: '⚡', bg: 'rgba(168,85,247,0.15)', title: 'EV Garage & Monthly Utility History', text: 'Tracks Car/Bike insurance & FASTag tolls while exempting Electric Vehicles from PUC alerts; stacks Airtel 3-in-1 & Indane DAC.', tag: 'Smart Trackers' },
+      { cat: 'trackers', icon: '🔧', bg: 'rgba(16,185,129,0.15)', title: 'New Requests & Visits vs Complaints', text: 'Separates new connection/installation visits (AIRWRK-S, broadband, DTH) with Engineer Name & Contact on the tile from power/water/bank complaints.', tag: 'Smart Separation' },
+      { cat: 'trackers', icon: '⚡', bg: 'rgba(168,85,247,0.15)', title: 'Pan-India Utilities, Piped Gas & EV Garage', text: 'Tracks state/city Electricity DISCOMs (BESCOM, MSEDCL, TANGEDCO, TPDDL, JVVNL), Piped Gas (IGL, MGL, ATGL, MNGL), City Water, Indane DAC & EV PUC exemption.', tag: 'Smart Trackers' },
 
       { cat: 'finance', icon: '🔐', bg: 'rgba(16,185,129,0.15)', title: 'Biometric-Locked Passbook', text: 'Keeps bank, wallet & FASTag balances masked behind fingerprint/PIN even when someone opens your phone.', tag: 'Privacy Vault' },
       { cat: 'finance', icon: '💳', bg: 'rgba(56,189,248,0.15)', title: 'Shared Credit Cards & Spend Pie', text: 'Handles shared bank card pools, statement dues, AutoPay dedup, budget alerts, and excludes brokerage/Zerodha transfers from spend.', tag: 'Finance Control' },
