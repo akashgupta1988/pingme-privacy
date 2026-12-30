@@ -1,69 +1,948 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PingMe Privacy Policy</title>
+  <title>PingMe — Smart SMS, Trackers, Private Passbook &amp; Offline AI</title>
+  <meta name="description" content="PingMe turns messy SMS &amp; MMS into a noise-free inbox, live parcel/travel/engineer trackers, a biometric-locked finance passbook, 1-tap OTP copy, Android Auto support, and offline AI — 100% on-device." />
+  <link rel="icon" type="image/png" href="assets/ic_launcher_foreground_3d.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
-    :root { color-scheme: light dark; }
+    :root {
+      --red: #e11d48;
+      --red-deep: #9f1239;
+      --red-soft: rgba(225, 29, 72, 0.14);
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+      --bg: #080b12;
+      --bg-elev: #111624;
+      --bg-card: #161d2f;
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      --phone-bezel: #1f273b;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --bg-card: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 22px 60px rgba(15, 23, 42, 0.12);
+      --phone-bezel: #1e293b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      max-width: 780px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Ambient Red/Sky backdrop glow */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(620px 420px at 14% 8%, rgba(225, 29, 72, 0.18), transparent 65%),
+        radial-gradient(560px 400px at 88% 18%, rgba(56, 189, 248, 0.12), transparent 65%),
+        radial-gradient(600px 450px at 50% 85%, rgba(16, 185, 129, 0.08), transparent 70%);
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.35);
+    }
+    .brand-badge {
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      color: #fb7185;
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+      background: var(--bg-elev);
+      color: var(--text);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red), #be123c);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 10px 26px rgba(225, 29, 72, 0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 32px rgba(225, 29, 72, 0.5); }
+    .btn-icon { padding: 8px 12px; font-size: 0.82rem; }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 72px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      margin-bottom: 18px;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--emerald);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0.45; }
+    }
+    h1 {
+      font-size: clamp(2.2rem, 4.4vw, 3.45rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .grad-text {
+      background: linear-gradient(120deg, #fb7185, #f59e0b 65%, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.07rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .trust-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* Interactive Phone Simulator */
+    .phone-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .mascot-float {
+      position: absolute;
+      left: -18px;
+      bottom: 24px;
+      width: 118px;
+      z-index: 6;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.5));
+      animation: floatRhino 3.4s ease-in-out infinite;
+      cursor: pointer;
+    }
+    @keyframes floatRhino {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-elev);
+      border: 6px solid var(--phone-bezel);
+      border-radius: 36px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .phone-notch {
+      width: 110px;
+      height: 20px;
+      background: var(--phone-bezel);
       margin: 0 auto;
-      padding: 32px 20px;
-      color: #1e293b;
-      background: #ffffff;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
     }
-    @media (prefers-color-scheme: dark) {
-      body { color: #e2e8f0; background: #0f172a; }
-      .card { background: #1e293b; border-color: #334155; }
+    .phone-head {
+      padding: 12px 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
     }
-    h1 { color: #dc2626; margin-bottom: 4px; }
-    .meta { color: #64748b; font-size: 0.9rem; margin-bottom: 24px; }
-    .card {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin: 18px 0;
-      background: #f8fafc;
+    .phone-head-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.96rem;
     }
-    h2 { margin-top: 28px; font-size: 1.15rem; }
-    ul { padding-left: 20px; }
+    .phone-head-title img { width: 24px; height: 24px; border-radius: 7px; }
+    .phone-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .phone-tabs::-webkit-scrollbar { display: none; }
+    .ptab {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .ptab.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+    }
+    .phone-screen {
+      padding: 14px;
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sim-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      animation: cardEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .sim-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sim-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .b-emerald { background: rgba(16,185,129,0.16); color: var(--emerald); }
+    .b-amber { background: rgba(245,158,11,0.16); color: var(--amber); }
+    .b-sky { background: rgba(56,189,248,0.16); color: var(--sky); }
+    .b-rose { background: rgba(225,29,72,0.18); color: #fb7185; }
+    .b-purple { background: rgba(168,85,247,0.16); color: #c084fc; }
+    .sim-title { font-weight: 700; font-size: 0.88rem; }
+    .sim-sub { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+    .progress-track {
+      height: 7px;
+      background: rgba(148, 163, 184, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 68%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--amber), var(--emerald));
+      animation: trackMove 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes trackMove {
+      from { width: 32%; }
+      to { width: 88%; }
+    }
+    .copy-otp-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: rgba(245,158,11,0.16);
+      border: 1px solid rgba(245,158,11,0.35);
+      color: var(--amber);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Sections */
+    section { padding: 66px 0; }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 38px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .section-head p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Mascot Gallery */
+    .mascot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 12px;
+    }
+    .mood-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .mood-card:hover, .mood-card.active {
+      transform: translateY(-5px);
+      border-color: rgba(225, 29, 72, 0.55);
+      box-shadow: 0 12px 30px rgba(225, 29, 72, 0.16);
+    }
+    .mood-card img { width: 76px; height: 76px; object-fit: contain; margin-bottom: 8px; }
+    .mood-card h4 { font-size: 0.82rem; font-weight: 700; }
+    .mood-card p { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+    /* Feature Filter Matrix */
+    .cat-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .cat-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cat-btn.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px;
+    }
+    .f-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .f-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.2s ease;
+    }
+    .f-card:hover { border-color: rgba(56, 189, 248, 0.45); transform: translateY(-3px); }
+    .f-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+    .f-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .f-card p { font-size: 0.86rem; color: var(--muted); }
+    .f-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+
+    /* Privacy Band */
+    .privacy-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 26px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+      align-items: center;
+    }
+    .arch-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .arch-node {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0 48px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 34px; }
+      .nav-links { display: none; }
+      .mascot-float { left: 4px; width: 92px; bottom: 8px; }
+    }
   </style>
 </head>
 <body>
-  <h1>PingMe Privacy Policy</h1>
-  <div class="meta">Effective Date: December 28, 2026 &middot; Package ID: <code>com.pingme.sms</code></div>
+  <div class="ambient-glow"></div>
 
-  <div class="card">
-    <strong>Core Commitment:</strong> PingMe processes your SMS messages, OTPs, financial passbook summaries, bills, travel tickets, complaints, and reminders <strong>100% locally on your device</strong>. PingMe does not upload, sell, rent, or transmit your SMS content or contacts to external servers.
-  </div>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="assets/ic_launcher_foreground_3d.png" alt="PingMe App Icon" />
+        <span>PingMe</span>
+        <span class="brand-badge">v1.0.1</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#mascot">Red Rhino</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#get-app">Get PingMe</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-icon" id="themeToggle" type="button" aria-label="Toggle Light/Dark Theme">🌙 Theme</button>
+        <a href="#get-app" class="btn btn-primary">Download / Play Store</a>
+      </div>
+    </div>
+  </header>
 
-  <h2>1. Permissions We Request &amp; Why</h2>
-  <ul>
-    <li><strong>SMS &amp; MMS (READ_SMS, RECEIVE_SMS, SEND_SMS, RECEIVE_MMS, RECEIVE_WAP_PUSH):</strong> Used to function as your Default SMS app, categorize messages on-device (Banking, UPI, Bills, Travel, Parcels, Complaints, OTPs, Fraud Shield), compose replies, and send scheduled SMS at times you choose.</li>
-    <li><strong>Phone State (READ_PHONE_STATE):</strong> Used only to list active SIM cards on dual-SIM devices so you can select which SIM sends an SMS.</li>
-    <li><strong>Contacts (READ_CONTACTS &ndash; Optional):</strong> Used locally to display recipient names and autocomplete phone numbers when composing or viewing messages. Contacts never leave your device.</li>
-    <li><strong>Notifications &amp; Exact Alarms (POST_NOTIFICATIONS, SCHEDULE_EXACT_ALARM &ndash; Optional):</strong> Used for OTP copy notifications, live parcel/travel/bill reminders, and triggering scheduled SMS messages at the exact time you selected.</li>
-    <li><strong>Biometrics (USE_BIOMETRIC / USE_FINGERPRINT &ndash; Optional):</strong> Used locally through Android's system biometric prompt to lock sensitive Passbook ledgers.</li>
-    <li><strong>Autofill Service (BIND_AUTOFILL_SERVICE &ndash; Optional):</strong> Allows Android to offer recent OTP codes locally when you enable PingMe OTP Auto-Paste.</li>
-  </ul>
+  <main class="container">
+    <!-- Hero + Live Animated Phone Demo -->
+    <section class="hero">
+      <div>
+        <div class="kicker">
+          <span class="pulse-dot"></span>
+          <span>100% On-Device SMS, Trackers &amp; Finance Vault</span>
+        </div>
+        <h1>
+          Every Important SMS <br />
+          <span class="grad-text">Organized Instantly.</span>
+        </h1>
+        <p class="hero-sub">
+          PingMe replaces cluttered messaging with a smart Default SMS &amp; MMS command center — separating spam &amp; promos, tracking parcels, flights, utility bills &amp; service engineers, locking your bank passbook behind biometrics, and running AI completely offline.
+        </p>
+        <div class="hero-cta">
+          <a href="#get-app" class="btn btn-primary">🚀 Get PingMe for Android</a>
+          <button class="btn" id="autoDemoBtn" type="button">▶ Auto-Cycle Phone Demo</button>
+        </div>
+        <div class="trust-pills">
+          <span class="pill">🔒 Zero Cloud / Zero Ads</span>
+          <span class="pill">🚗 Android Auto Ready</span>
+          <span class="pill">⚡ 1-Tap OTP Auto-Copy</span>
+          <span class="pill">🇮🇳 English &amp; हिन्दी</span>
+        </div>
+      </div>
 
-  <h2>2. Optional Network Access (Brand Logos Only)</h2>
-  <p>PingMe declares the <code>INTERNET</code> permission solely for the optional <strong>Fetch Sender Brand Logos</strong> setting. When enabled, PingMe resolves a known brand domain (for example, a bank or courier domain) to download and cache public favicon/logo icons. <strong>No SMS text, phone numbers, OTPs, amounts, or personal identifiers are ever sent in these requests.</strong> You can disable logo fetching anytime in Settings.</p>
+      <!-- Interactive Phone Simulator -->
+      <div class="phone-stage">
+        <img
+          id="heroMascot"
+          src="assets/mascot_red_rhino_postman.png"
+          alt="Red Rhino Mascot"
+          class="mascot-float"
+          title="Tap Red Rhino to change mood!"
+        />
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-head">
+            <div class="phone-head-title">
+              <img src="assets/ic_pingme_mark_3d.png" alt="PingMe" />
+              <span>PingMe</span>
+            </div>
+            <span class="sim-badge b-emerald" id="simModeTag">Primary Clean</span>
+          </div>
+          <div class="phone-tabs" role="tablist">
+            <button class="ptab active" data-tab="inbox" type="button">Inbox</button>
+            <button class="ptab" data-tab="trackers" type="button">Trackers</button>
+            <button class="ptab" data-tab="finance" type="button">Finance</button>
+            <button class="ptab" data-tab="alerts" type="button">Live &amp; Auto</button>
+            <button class="ptab" data-tab="ai" type="button">PingMe AI</button>
+          </div>
+          <div class="phone-screen" id="phoneScreen"></div>
+        </div>
+      </div>
+    </section>
 
-  <h2>3. Data Storage, Backups &amp; Deletion</h2>
-  <ul>
-    <li>All preferences, rules, reminders, and parsed indices are stored locally in app-private storage (Android cloud backup is disabled via <code>allowBackup="false"</code>).</li>
-    <li>You can export or restore local JSON/CSV backups directly to files you choose on your device.</li>
-    <li>You can delete messages, clear rules, or uninstall PingMe at any time to remove all local app state.</li>
-  </ul>
+    <!-- Red Rhino Mascot Moods -->
+    <section id="mascot">
+      <div class="section-head">
+        <h2>Meet Red Rhino — Your Live Inbox Companion</h2>
+        <p>Your 3D mascot reacts intelligently to your messages — celebrating zero-clutter days, guarding OTPs, warning against scams, and scooting on delivery days.</p>
+      </div>
+      <div class="mascot-grid" id="mascotGrid"></div>
+    </section>
 
-  <h2>4. Children's Privacy</h2>
-  <p>PingMe is a general utility SMS and personal organizer app and is not directed to children under 13.</p>
+    <!-- Full Major & Small Feature Matrix -->
+    <section id="features">
+      <div class="section-head">
+        <h2>Everything PingMe Can Do</h2>
+        <p>Built from real daily workflows — from major trackers and biometric finance to thoughtful everyday touches.</p>
+      </div>
+      <div class="cat-bar" id="catBar">
+        <button class="cat-btn active" data-cat="all" type="button">All Features</button>
+        <button class="cat-btn" data-cat="inbox" type="button">Inbox &amp; Messaging</button>
+        <button class="cat-btn" data-cat="trackers" type="button">Trackers &amp; Visits</button>
+        <button class="cat-btn" data-cat="finance" type="button">Finance &amp; Insurance</button>
+        <button class="cat-btn" data-cat="safety" type="button">OTP, AI, Auto &amp; Security</button>
+      </div>
+      <div class="features-grid" id="featuresGrid"></div>
+    </section>
 
-  <h2>5. Contact</h2>
-  <p>If you have questions about this Privacy Policy or data handling, contact: <a href="mailto:myredrhino88@gmail.com"><strong>myredrhino88@gmail.com</strong></a>.</p>
+    <!-- Privacy Architecture -->
+    <section id="privacy">
+      <div class="privacy-box">
+        <div>
+          <span class="sim-badge b-emerald" style="margin-bottom:10px;display:inline-block;">ZERO-SERVER PRIVACY</span>
+          <h2 style="font-size:1.75rem;font-weight:800;margin-bottom:10px;">Your SMS Never Leaves Your Phone</h2>
+          <p style="color:var(--muted);font-size:0.93rem;">
+            No login required, no analytics trackers, and cloud auto-backup is disabled (<span class="mono">allowBackup="false"</span>). Export encrypted <span class="mono">.pingme</span> backups anytime using your own passphrase.
+          </p>
+        </div>
+        <div class="arch-flow">
+          <div class="arch-node">📩 Device SMS / MMS</div>
+          <span>→</span>
+          <div class="arch-node">🧠 Offline Parser &amp; AI</div>
+          <span>→</span>
+          <div class="arch-node">🔐 Biometric Vault + AES-256</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get App CTA -->
+    <section id="get-app">
+      <div class="section-head">
+        <h2>Ready to Declutter Your SMS?</h2>
+        <p>Android 8.0+ (API 26–35) • Works as your full Default SMS &amp; MMS App or side-by-side reader.</p>
+        <div class="hero-cta" style="justify-content:center;margin-top:22px;">
+          <a href="mailto:myredrhino88@gmail.com?subject=PingMe%20Early%20Access" class="btn btn-primary">📩 Request Play Store / APK Access</a>
+          <a href="https://akashgupta1988.github.io/pingme-privacy/privacy-policy.html" target="_blank" rel="noopener" class="btn">📜 Read Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="assets/ic_launcher_foreground_3d.png" alt="" style="width:24px;height:24px;border-radius:6px;" />
+        <span><strong>PingMe</strong> • Built for clean, private mobile messaging.</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://akashgupta1988.github.io/pingme-privacy/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="mailto:myredrhino88@gmail.com">Support: myredrhino88@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme Switcher
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      themeBtn.textContent = next === 'dark' ? '🌙 Theme' : '☀️ Theme';
+    });
+
+    // Interactive Phone Simulator Data
+    const mascotEl = document.getElementById('heroMascot');
+    const phoneScreen = document.getElementById('phoneScreen');
+    const simModeTag = document.getElementById('simModeTag');
+    let financeUnlocked = false;
+    let aiPromptIdx = 0;
+
+    const aiSamples = [
+      { q: 'How much did I spend this month?', a: '₹18,450 total spend across 12 debits/cards (excludes Zerodha fund transfers).' },
+      { q: 'Where is my Amazon parcel?', a: 'Out for Delivery • AWB AMZ884920194 • Active PIN 7391 (expires in 36h).' },
+      { q: 'Any upcoming flights?', a: 'IndiGo / SpiceJet DEL → BOM confirmed • PNR AB12CD (Stacked Goibibo + Airline).' }
+    ];
+
+    const phoneViews = {
+      inbox: {
+        tag: 'Primary Clean',
+        mascot: 'assets/mascot_red_rhino_postman.png',
+        render: () => `
+          <div class="sim-card" style="border-color: rgba(245,158,11,0.4);">
+            <div class="sim-row">
+              <div>
+                <div class="sim-title">HDFC Bank • Verification Code</div>
+                <div class="sim-sub">Auto-copied to clipboard pill</div>
+              </div>
+              <button class="copy-otp-chip mono" onclick="this.textContent='✓ Copied'">🔑 482 910</button>
+            </div>
+          </div>
+          <div class="sim-card">
+            <div class="sim-row">
+              <span class="sim-title">Niva Bupa • Health Renewal</span>
+              <span class="sim-badge b-amber">Stacked 3 → 1</span>
+            </div>
+            <div class="sim-sub">Paid ₹14,200 • Policy dates verified &amp; repeat reminders folded.</div>
+          </div>
+          <div class="sim-card">
+            <div class="sim-row">
+              <span class="sim-title">42 Promos &amp; Old OTPs Hidden</span>
+              <span class="sim-badge b-rose">1-Tap Delete All</span>
+            </div>
+            <div class="sim-sub">Swipe right for Read/Unread · Swipe left to Delete + Undo · Schedule SMS anytime.</div>
+          </div>`
+      },
+      trackers: {
+        tag: 'Trackers & Visits',
+        mascot: 'assets/mascot_red_rhino_jump.png',
+        render: () => `
+          <div class="sim-card">
+            <div class="sim-row">
+              <span class="sim-title">Flipkart Parcel • Upcoming</span>
+              <span class="sim-badge b-amber">PIN 5192 • 36h TTL</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill"></div></div>
+            <div class="sim-row" style="margin-top:6px;">
+              <span class="sim-badge b-emerald" style="cursor:pointer;" onclick="this.textContent='✓ Delivered'">✓ Mark Delivered</span>
+              <span class="sim-badge b-sky">Upcoming / Delivered / Undelivered</span>
+            </div>
+          </div>
+          <div class="sim-card">
+            <div class="sim-row">
+              <span class="sim-title">Airtel (AIRWRK-S) Fiber Visit</span>
+              <span class="sim-badge b-sky">Service Visit</span>
+            </div>
+            <div class="sim-sub">Engineer: Rahul Sharma • Visit PIN <span class="mono">4821</span></div>
+            <div class="sim-row" style="margin-top:6px;">
+              <span class="sim-badge b-emerald">📞 Call 9876543210</span>
+              <span class="sim-badge b-purple">EV Garage: PUC Exempt</span>
+            </div>
+          </div>`
+      },
+      finance: {
+        tag: 'Biometric Vault',
+        mascot: 'assets/mascot_red_rhino_otp.png',
+        render: () => `
+          <div class="sim-card" style="cursor:pointer;border-color:rgba(16,185,129,0.4);" onclick="window.toggleVaultDemo()">
+            <div class="sim-row">
+              <div>
+                <div class="sim-title">🔒 Net Liquid Passbook</div>
+                <div class="sim-sub">Tap card to simulate fingerprint unlock</div>
+              </div>
+              <div class="mono" style="font-size:1.05rem;font-weight:800;color:var(--emerald);">
+                ${financeUnlocked ? '₹84,520.40' : '₹•••••'}
+              </div>
+            </div>
+          </div>
+          <div class="sim-card">
+            <div class="sim-row">
+              <span class="sim-title">HDFC XX6798 Credit Card</span>
+              <span class="sim-badge b-purple">AutoPay Deduped</span>
+            </div>
+            <div class="sim-sub">Shared limit tracked · Zerodha fund transfers excluded from monthly spend.</div>
+          </div>
+          <div class="sim-card">
+            <div class="sim-row">
+              <span class="sim-title">Insurance &amp; MCX Portfolio</span>
+              <span class="sim-badge b-sky">Paid-Only Vault</span>
+            </div>
+            <div class="sim-sub">Daily Crude/Gold price sparklines stay out of spend, reminders stay due-date only.</div>
+          </div>`
+      },
+      alerts: {
+        tag: 'Live & Android Auto',
+        mascot: 'assets/mascot_red_rhino_elbow.png',
+        render: () => `
+          <div class="sim-card" style="border-color:rgba(225,29,72,0.45);">
+            <div class="sim-row">
+              <span class="sim-title">🚕 Uber • 1 min until pickup</span>
+              <span class="sim-badge b-rose mono">PIN 2088</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="background:linear-gradient(90deg,#38bdf8,#e11d48);"></div></div>
+            <div class="sim-sub">Dynamic Live Notification for Cabs, Flights, Trains &amp; Parcels.</div>
+          </div>
+          <div class="sim-card">
+            <div class="sim-row">
+              <span class="sim-title">🚗 Android Auto Voice Messaging</span>
+              <span class="sim-badge b-emerald">Car Ready</span>
+            </div>
+            <div class="sim-sub">Assistant reads Personal SMS aloud &amp; sends hands-free voice replies with your saved SIM. Bank &amp; OTP alerts stay silent while driving.</div>
+          </div>`
+      },
+      ai: {
+        tag: 'Offline AI',
+        mascot: 'assets/mascot_red_rhino_scanning.png',
+        render: () => {
+          const item = aiSamples[aiPromptIdx];
+          return `
+            <div class="sim-card">
+              <div class="sim-row" style="margin-bottom:6px;">
+                <span class="sim-title">✨ Ask PingMe AI</span>
+                <span class="sim-badge b-purple" style="cursor:pointer;" onclick="window.nextAiSample()">Next Question →</span>
+              </div>
+              <div class="sim-card" style="background:var(--bg);margin-bottom:8px;">
+                <div style="font-size:0.78rem;font-weight:700;color:var(--sky);">You: "${item.q}"</div>
+              </div>
+              <div class="sim-card" style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.3);">
+                <div style="font-size:0.79rem;font-weight:600;">${item.a}</div>
+              </div>
+            </div>
+            <div class="sim-sub" style="padding:0 4px;">Runs 100% locally on your parsed SMS database — instant answers even in Airplane Mode.</div>`;
+        }
+      }
+    };
+
+    window.toggleVaultDemo = () => {
+      financeUnlocked = !financeUnlocked;
+      renderPhoneTab('finance');
+    };
+    window.nextAiSample = () => {
+      aiPromptIdx = (aiPromptIdx + 1) % aiSamples.length;
+      renderPhoneTab('ai');
+    };
+
+    const tabButtons = Array.from(document.querySelectorAll('.ptab'));
+    let currentTab = 'inbox';
+    let autoTimer = null;
+
+    function renderPhoneTab(key) {
+      currentTab = key;
+      tabButtons.forEach(b => b.classList.toggle('active', b.dataset.tab === key));
+      const v = phoneViews[key];
+      simModeTag.textContent = v.tag;
+      mascotEl.src = v.mascot;
+      phoneScreen.innerHTML = v.render();
+    }
+    tabButtons.forEach(btn => btn.addEventListener('click', () => {
+      stopAutoDemo();
+      renderPhoneTab(btn.dataset.tab);
+    }));
+
+    const mascotCycle = [
+      'assets/mascot_red_rhino_postman.png',
+      'assets/mascot_red_rhino_jump.png',
+      'assets/mascot_red_rhino_otp.png',
+      'assets/mascot_red_rhino_elbow.png',
+      'assets/mascot_red_rhino_movie.png',
+      'assets/mascot_red_rhino_scanning.png',
+      'assets/mascot_red_rhino_worried.png'
+    ];
+    let mIdx = 0;
+    mascotEl.addEventListener('click', () => {
+      mIdx = (mIdx + 1) % mascotCycle.length;
+      mascotEl.src = mascotCycle[mIdx];
+    });
+
+    const autoDemoBtn = document.getElementById('autoDemoBtn');
+    const tabKeys = ['inbox', 'trackers', 'finance', 'alerts', 'ai'];
+    function stopAutoDemo() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        autoDemoBtn.textContent = '▶ Auto-Cycle Phone Demo';
+      }
+    }
+    autoDemoBtn.addEventListener('click', () => {
+      if (autoTimer) {
+        stopAutoDemo();
+      } else {
+        autoDemoBtn.textContent = '⏸ Pause Demo';
+        autoTimer = setInterval(() => {
+          const nextIdx = (tabKeys.indexOf(currentTab) + 1) % tabKeys.length;
+          renderPhoneTab(tabKeys[nextIdx]);
+        }, 3200);
+      }
+    });
+
+    renderPhoneTab('inbox');
+
+    // Mascot Moods Gallery
+    const moods = [
+      { img: 'mascot_red_rhino_postman.png', title: 'Postman Ready', desc: 'Inbox organized & calm' },
+      { img: 'mascot_red_rhino_jump.png', title: 'All Caught Up', desc: 'Zero unread clutter' },
+      { img: 'mascot_red_rhino_otp.png', title: 'OTP Guard', desc: 'Auto-copied & ready' },
+      { img: 'mascot_red_rhino_elbow.png', title: 'Smart Stacking', desc: 'Updates neatly folded' },
+      { img: 'mascot_red_rhino_scanning.png', title: 'Ticket Scanner', desc: 'Bills, tickets & visits' },
+      { img: 'mascot_red_rhino_movie.png', title: 'Showtime', desc: 'Movie QR pass ready' },
+      { img: 'mascot_red_rhino_worried.png', title: 'Scam Watch', desc: 'Flags phishing & APKs' },
+      { img: 'mascot_red_rhino_sweating.png', title: 'Unread Rush', desc: 'New messages waiting' }
+    ];
+    document.getElementById('mascotGrid').innerHTML = moods.map((m, i) => `
+      <div class="mood-card ${i === 0 ? 'active' : ''}" onclick="document.querySelectorAll('.mood-card').forEach(c=>c.classList.remove('active'));this.classList.add('active');document.getElementById('heroMascot').src='assets/${m.img}';">
+        <img src="assets/${m.img}" alt="${m.title}" />
+        <h4>${m.title}</h4>
+        <p>${m.desc}</p>
+      </div>
+    `).join('');
+
+    // Features Data (Major + Small)
+    const features = [
+      { cat: 'inbox', icon: '📥', bg: 'rgba(56,189,248,0.15)', title: 'Noise-Free Primary Inbox', text: 'Automatically filters Promotions and expired (>15m) OTPs out of All & Today, with 30-day Auto-Clean and 1-day OTP purge.', tag: 'Major Feature' },
+      { cat: 'inbox', icon: '🗂️', bg: 'rgba(168,85,247,0.15)', title: 'Timeline-Driven Stacking', text: 'Collapses repeat bills, Goibibo→SpiceJet legs, AutoPay pre-debits, and complaint updates into one expandable timeline card.', tag: 'Major Feature' },
+      { cat: 'inbox', icon: '⏱️', bg: 'rgba(16,185,129,0.15)', title: 'Scheduled SMS & Dual-SIM Memory', text: 'Schedule SMS that survive device reboots & Doze mode, and remember your preferred SIM slot automatically per contact.', tag: 'Daily Power Feature' },
+      { cat: 'inbox', icon: '🧹', bg: 'rgba(225,29,72,0.16)', title: '1-Tap Delete All, Swipes, Pin & MMS', text: 'Clear Spam, Promotions, or OTPs in one tap; swipe right for Read/Unread, swipe left Delete with Undo; full WAP MMS & group threads.', tag: 'Small Features' },
+
+      { cat: 'trackers', icon: '📦', bg: 'rgba(245,158,11,0.15)', title: 'Parcels: Upcoming / Delivered / Undelivered', text: 'Auto-expires delivery PINs after 36h, auto-closes orders when rated, flags >48h unconfirmed items, plus 1-tap Mark Delivered.', tag: 'Major Feature' },
+      { cat: 'trackers', icon: '✈️', bg: 'rgba(56,189,248,0.15)', title: 'Travel & Movie QR Vault', text: 'IRCTC trains (PNR links, coach/seat), Flight aggregator+airline timelines, Refund tab, and full-screen Movie QR passes.', tag: 'Major Feature' },
+      { cat: 'trackers', icon: '🔧', bg: 'rgba(16,185,129,0.15)', title: 'Complaints & Engineer Visits (AIRWRK-S)', text: 'Groups JVVNL/PHED/Bank complaints and separates telecom/broadband installation visits with 1-tap Call Engineer & Visit PIN.', tag: 'Smart Separation' },
+      { cat: 'trackers', icon: '⚡', bg: 'rgba(168,85,247,0.15)', title: 'EV Garage & Monthly Utility History', text: 'Tracks Car/Bike insurance & FASTag tolls while exempting Electric Vehicles from PUC alerts; stacks Airtel 3-in-1 & Indane DAC.', tag: 'Smart Trackers' },
+
+      { cat: 'finance', icon: '🔐', bg: 'rgba(16,185,129,0.15)', title: 'Biometric-Locked Passbook', text: 'Keeps bank, wallet & FASTag balances masked behind fingerprint/PIN even when someone opens your phone.', tag: 'Privacy Vault' },
+      { cat: 'finance', icon: '💳', bg: 'rgba(56,189,248,0.15)', title: 'Shared Credit Cards & Spend Pie', text: 'Handles shared bank card pools, statement dues, AutoPay dedup, budget alerts, and excludes brokerage/Zerodha transfers from spend.', tag: 'Finance Control' },
+      { cat: 'finance', icon: '📈', bg: 'rgba(245,158,11,0.15)', title: 'Paid Insurance Vault & MCX Charts', text: 'Shows only paid insurance confirmations with valid policy dates in Finance, plus daily MCX commodity price sparklines.', tag: 'Portfolio' },
+      { cat: 'finance', icon: '📑', bg: 'rgba(168,85,247,0.15)', title: 'AES-256 Backups & CSV Export', text: 'Export password-encrypted .pingme backups and ledger CSV reports offline anytime.', tag: 'Portability' },
+
+      { cat: 'safety', icon: '🔑', bg: 'rgba(245,158,11,0.15)', title: '1-Tap OTP Banner, Keyboard & Autofill', text: 'Floating banner, large notification COPY button, clipboard auto-copy for Gboard/Samsung, plus system AutofillService.', tag: 'Instant Utility' },
+      { cat: 'safety', icon: '🛡️', bg: 'rgba(225,29,72,0.16)', title: 'Fraud Shield & Click Guard', text: 'Detects URL shorteners, fake KYC threats, and .apk malware traps with a confirmation warning before any link opens.', tag: 'Safety' },
+      { cat: 'safety', icon: '🚗', bg: 'rgba(56,189,248,0.15)', title: 'Android Auto & Dynamic Live Alerts', text: 'Hands-free Assistant read-aloud and voice reply on Android Auto, plus Live Activity cab/flight/parcel notifications.', tag: 'Connected' },
+      { cat: 'safety', icon: '✨', bg: 'rgba(16,185,129,0.15)', title: 'Offline PingMe AI & Automation Rules', text: 'Natural-language Q&A on your SMS, custom sender routing rules, self-learning promo detector, and Hindi + Dark/Light themes.', tag: 'Intelligence' }
+    ];
+
+    const featuresGrid = document.getElementById('featuresGrid');
+    function renderFeatures(filter) {
+      const list = filter === 'all' ? features : features.filter(f => f.cat === filter);
+      featuresGrid.innerHTML = list.map((f, idx) => `
+        <div class="f-card" style="transition-delay:${(idx % 4) * 55}ms">
+          <div class="f-icon" style="background:${f.bg}">${f.icon}</div>
+          <h3>${f.title}</h3>
+          <p>${f.text}</p>
+          <span class="f-tag">${f.tag}</span>
+        </div>
+      `).join('');
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.f-card').forEach(el => observer.observe(el));
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderFeatures(btn.dataset.cat);
+      });
+    });
+
+    renderFeatures('all');
+  </script>
 </body>
 </html>
